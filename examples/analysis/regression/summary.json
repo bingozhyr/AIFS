@@ -1,0 +1,26 @@
+{
+  "background_genes": 1000,
+  "curve_population": "internal_test",
+  "curve_x": "training iteration; actual selected gene count",
+  "enrichment": {
+    "correction": "g:Profiler FDR",
+    "database_version": "e114_eg62_p19_9dc92ac8",
+    "neural_terms": 0,
+    "significant_terms": 0,
+    "threshold": 0.05
+  },
+  "enrichment_scope": "Entire selected panel against this task/fold candidate background",
+  "evaluation": {
+    "external": {},
+    "internal": {
+      "mse": 0.47556789257506427,
+      "r2": 0.5347481043882253
+    }
+  },
+  "fold": 3,
+  "metric": "r2",
+  "scenario": "regression",
+  "selected_genes": 10,
+  "selected_step": 3,
+  "task": "cbmc"
+}

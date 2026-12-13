@@ -1,0 +1,160 @@
+Third-party methods, code provenance and dependencies
+====================================================
+
+The baselines below implement prior methods through bundled upstream code,
+local adapters, or installed dependencies. Each entry identifies the method
+paper, software source, and benchmark-specific adaptations. Cite the method
+paper and relevant software when reporting results. Repository links identify
+upstream projects; recorded commit hashes identify frozen source revisions.
+
+HC / hard-concrete gates (GLM)
+-----------------------------
+Paper: Louizos, Welling and Kingma, "Learning Sparse Neural Networks through
+L_0 Regularization," ICLR 2018. https://arxiv.org/abs/1712.01312
+Code: https://github.com/AMLab-Amsterdam/L0_regularization
+Recorded commit: 39a5fe68062c9b8540dba732339c1f5def451f1b.
+Local files: src/aifs_experiments/l0_dense.py and soft_glm.py.
+Use: the upstream L0Dense class is bundled with current-PyTorch initialization
+and scalar-extraction adjustments. The local GLM adapter changes allocation/RNG
+and provides the common fitting/evaluation interface, retaining the upstream
+forward and expected-regularization equations.
+License: MIT; the upstream notice is retained in licenses/hard_concrete.LICENSE.
+
+FAE / Fractal Autoencoders (neural)
+---------------------------------
+Paper: Wu and Cheng, "Fractal Autoencoders for Feature Selection," AAAI 2021.
+https://doi.org/10.1609/aaai.v35i12.17242
+Code: https://github.com/xinxingwu-uk/FAE
+Recorded commit: 7993cc46ab813fa06fd1d0b84418c5f47939c73c.
+Local file: src/aifs_experiments/neural/fae.py.
+Use: a local PyTorch adapter of the nonnegative feature scoring and shared
+two-branch objective, referencing the upstream README Feature_Select_Layer and
+Example/FAE.ipynb. It uses this benchmark's common autoencoder and training
+protocol.
+License: MIT; the upstream notice is retained in licenses/fae.LICENSE.
+
+STG / stochastic gates (neural reconstruction)
+----------------------------------
+Paper: Yamada, Lindenbaum, Negahban and Kluger, "Feature Selection using
+Stochastic Gates," ICML 2020. https://proceedings.mlr.press/v119/yamada20a.html
+Code: https://github.com/runopti/stg
+Local file: src/aifs_experiments/neural/stg.py.
+Use: a local selector adapter of the Gaussian-gate method. This implementation
+samples gates per cell and feature, uses the summed activation-probability
+penalty, and applies this benchmark's probability-threshold rule in hard
+evaluation. Its shared autoencoder, initialization and training schedule are
+defined locally. The package distributes this local selector adapter.
+Upstream license: MIT. https://github.com/runopti/stg/blob/master/LICENSE
+
+ReconST (neural)
+---------------
+Paper: Lu et al., "Optimal Gene Panel Selection for Targeted Spatial
+Transcriptomics Experiments," Nucleic Acids Research 54(11), gkag621, 2026.
+https://doi.org/10.1093/nar/gkag621
+Code: https://github.com/haoranlustat/ReconST
+Documentation: https://haoranlustat.github.io/ReconST/
+Local file: src/aifs_experiments/neural/reconst.py.
+Use: a local adapter of ReconST's learnable input-importance vector with an L1
+penalty, attached to the common autoencoder. Evaluation thresholds small absolute
+weights and preserves the retained weights during evaluation. The package
+distributes this local selector adapter.
+Permission: the AIFS authors confirmed authorization to publicly distribute
+this local adapter with AIFS on 2026-12-13. This permission concerns the adapter
+included here; consult the upstream authors for the upstream package's terms.
+
+LassoNet (neural)
+----------------
+Paper: Lemhadri, Ruan, Abraham and Tibshirani, "LassoNet: A Neural Network with
+Feature Sparsity," JMLR 22(127), 2021.
+https://www.jmlr.org/papers/v22/20-848.html
+Code: https://github.com/lasso-net/lassonet
+Local file: src/aifs_experiments/neural/lassonet.py.
+Use: the separately installed lassonet package supplies proximal operators;
+the local adapter supplies the shared downstream architecture and training loop.
+The upstream package is an external dependency. Each experiment uses one fixed
+regularization coefficient.
+Upstream license: MIT. https://github.com/lasso-net/lassonet/blob/master/LICENSE
+Dependencies are unpinned; the AIFS examples record their execution environments.
+
+Lasso and Lasso refit (GLM)
+--------------------------
+Software reference: Pedregosa et al., "Scikit-learn: Machine Learning in
+Python," JMLR 12, 2011. https://www.jmlr.org/papers/v12/pedregosa11a.html
+Code: https://github.com/scikit-learn/scikit-learn
+Local file: src/aifs_experiments/baselines.py.
+Use: direct calls to sklearn.linear_model.MultiTaskLasso for regression and
+LogisticRegression with the SAGA solver and L1 regularization for classification.
+Lasso refit then uses the local shared ridge-regularized fitting routine on the
+selected support. scikit-learn is an external dependency.
+API references:
+https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.MultiTaskLasso.html
+https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html
+Upstream license: BSD-3-Clause, distributed with the installed dependency.
+
+mRMR refit (GLM classification)
+----------------------------------
+Paper: Peng, Long and Ding, "Feature selection based on mutual information:
+criteria of max-dependency, max-relevance, and min-redundancy," IEEE TPAMI 2005.
+Author's paper/code page: https://home.penglab.com/proj/mRMR/
+Local file: src/aifs_experiments/baselines.py, mrmr_ranking and refit.
+Use: a local implementation of the mutual-information-difference criterion with
+ten training-fold quantile bins, calling sklearn.metrics.mutual_info_score.
+The benchmark runs this local Python implementation.
+
+Full-weight top-k refit (GLM)
+----------------------------
+Local file: src/aifs_experiments/baselines.py.
+Use: the benchmark's local weight-ranking control. Genes are ranked by their
+squared coefficient-vector norms in the full ridge model, followed by a
+shared-ridge refit.
+
+HVG / highly variable genes (neural baseline and GLM preprocessing)
+-----------------------------------------------------------------
+Software reference: Wolf, Angerer and Theis, "SCANPY: large-scale single-cell
+gene expression data analysis," Genome Biology 2018.
+https://doi.org/10.1186/s13059-017-1382-0
+Code: https://github.com/scverse/scanpy
+API: https://scanpy.readthedocs.io/en/stable/api/generated/scanpy.pp.highly_variable_genes.html
+Local files: src/aifs_experiments/data.py and neural/training.py.
+Use: GLM preprocessing calls Scanpy's Seurat-flavor HVG selection on training
+cells. Neural training consumes the supplied training-fold hvg_order.npy and
+trains the common autoencoder with that fixed panel; the ranking is not learned
+from validation or external cells. See DATA_README.txt for the data contract.
+No Scanpy source is bundled; it is a separately installed BSD-3-Clause dependency.
+
+Other dependencies and services
+------------------------------
+NumPy, SciPy, scikit-learn, PyTorch and Scanpy are installed separately under
+their own licenses. This archive does not grant rights to third-party datasets.
+
+Biological analysis uses separately installed pandas, matplotlib and umap-learn.
+UMAP: McInnes et al., "UMAP: Uniform Manifold Approximation and Projection,"
+Journal of Open Source Software 3(29), 861, 2018.
+https://doi.org/10.21105/joss.00861
+Code: https://github.com/lmcinnes/umap
+Local implementation: aifs_experiments/spatial.py calls umap.UMAP after PCA.
+The versioned g:Profiler responses retain their source term identifiers and
+annotation metadata. g:Profiler: Raudvere et al., "g:Profiler: a web server for
+functional enrichment analysis and conversions of gene lists (2019 update),"
+Nucleic Acids Research 47(W1), W191-W198, 2019.
+https://doi.org/10.1093/nar/gkz369
+Service: https://biit.cs.ut.ee/gprofiler/
+Local implementation: aifs_experiments/enrichment.py calls the service through
+requests and saves its response and database version. Cite the underlying
+ontology/pathway sources as appropriate to the terms reported.
+The companion data are derived from public cohorts under their original terms;
+see DATA_README.txt for source accessions and citations.
+
+Kaiwu: proprietary software by QBoson Inc. The AIFS authors have confirmed
+permission to redistribute the binary components with this package. The original
+native modules are included under
+src/kaiwu, together with minimal import files. This is an AIFS runtime subset,
+not the complete official SDK. See BINARY_RUNTIME.txt for component hashes,
+platform requirements and usage. All annealing uses the original CPU
+FastSimulatedAnnealingOptimizer. Local SA requires no activation; physical CIM
+requires valid user authorization and project access. The binary components
+remain subject to the applicable QBoson terms; this package does not grant
+an independent open-source license to them.
+
+Third-party copyright notices and component-specific license terms remain
+applicable to the components identified above.

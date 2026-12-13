@@ -1,0 +1,15 @@
+source,term_id,name,q,neural_keyword
+GO:BP,GO:0099536,synaptic signaling,8.52673897e-06,True
+GO:BP,GO:0099537,trans-synaptic signaling,2.09171300e-05,True
+GO:BP,GO:0007268,chemical synaptic transmission,6.87001706e-05,True
+GO:BP,GO:0098916,anterograde trans-synaptic signaling,6.87001706e-05,True
+GO:BP,GO:0099177,regulation of trans-synaptic signaling,1.73610524e-04,True
+GO:BP,GO:0050804,modulation of chemical synaptic transmission,1.73610524e-04,True
+KEGG,KEGG:04360,Axon guidance,2.62764053e-03,True
+GO:BP,GO:0035249,"synaptic transmission, glutamatergic",3.89935497e-03,True
+GO:BP,GO:0050808,synapse organization,8.25768031e-03,True
+KEGG,KEGG:04724,Glutamatergic synapse,1.32978827e-02,True
+GO:BP,GO:0050803,regulation of synapse structure or activity,2.83970733e-02,True
+GO:BP,GO:0050807,regulation of synapse organization,2.83970733e-02,True
+GO:BP,GO:0097120,receptor localization to synapse,3.97633589e-02,True
+GO:BP,GO:0007416,synapse assembly,4.31088860e-02,True

@@ -1,0 +1,16 @@
+# Full training, preprocessing, plotting and biological analysis dependencies.
+numpy
+scipy
+scikit-learn
+threadpoolctl
+requests
+pyjwt[crypto]
+torch
+lassonet
+pandas
+matplotlib
+anndata
+scanpy
+h5py
+umap-learn
+# The Kaiwu binary runtime is included; physical CIM uses user-supplied credentials.

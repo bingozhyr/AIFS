@@ -1,0 +1,38 @@
+Three AIFS single-fold examples
+===============================
+
+Outputs of the three supplied individual runs.
+
+cbmc, fold 3
+  Selected genes: 10
+  internal: mse=0.475568, r2=0.534748
+  Significant enrichment terms (FDR q <= 0.05): 0
+  All 10 query gene symbols were recognized by g:Profiler.
+  Annotation snapshot: e114_eg62_p19_9dc92ac8
+
+pancreas, fold 0
+  Selected genes: 10
+  External muraro: macro_f1=0.689698
+  External segerstolpe: macro_f1=0.796833
+  internal: macro_f1=0.877846
+  Significant enrichment terms (FDR q <= 0.05): 0
+  All 10 query gene symbols were recognized by g:Profiler.
+  Annotation snapshot: e114_eg62_p19_9dc92ac8
+
+scRNA-to-MERFISH, fold 3
+  Selected genes: 201
+  external: mse=0.825942, r2=0.429454
+  validation: mse=0.371318, r2=0.783129
+  Significant enrichment terms (FDR q <= 0.05): 16
+  Neural-related terms: 14
+  moran: 0.201683
+  eta2_class: 0.199982
+  eta2_subclass: 0.310076
+  eta2_supertype: 0.331880
+  eta2_cluster: 0.332114
+  Annotation snapshot: e114_eg62_p19_9dc92ac8
+
+The GLM figures track actual selected k during one fixed-penalty run.
+The neural analysis uses
+the selected panel on observed MERFISH expression. Figures, tables,
+requests and responses are under analysis/<scenario>/.

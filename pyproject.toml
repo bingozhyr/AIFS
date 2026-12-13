@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aifs-paper"
+version = "1.5.11"
+description = "AIFS generalized-linear and neural reconstruction experiments"
+readme = "README.md"
+license-files = ["licenses/*", "THIRD_PARTY_NOTICES.txt"]
+requires-python = ">=3.11,<3.12"
+dependencies = ["numpy", "scipy", "scikit-learn", "threadpoolctl", "requests", "pandas", "pyjwt[crypto]"]
+
+[project.optional-dependencies]
+biology = ["pandas", "matplotlib", "umap-learn"]
+gates = ["torch"]
+precision = ["torch"]
+neural = ["torch", "lassonet"]
+data = ["scanpy", "anndata", "h5py"]
+plots = ["matplotlib"]
+test = ["pytest", "torch", "lassonet", "matplotlib", "scanpy", "anndata", "h5py", "pandas", "umap-learn"]
+
+[project.scripts]
+aifs = "aifs_experiments.cli:main"
+aifs-bio = "aifs_experiments.biology_cli:main"
+aifs-neural-report = "aifs_experiments.neural.report:main"
+aifs-example = "aifs_experiments.example_analysis:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+kaiwu = ["BINARY_MANIFEST.json", "*/*.so"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

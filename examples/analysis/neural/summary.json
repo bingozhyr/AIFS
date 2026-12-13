@@ -1,0 +1,42 @@
+{
+  "alternating_rounds": 50,
+  "background_genes": 1122,
+  "curve_population": "validation",
+  "curve_x": "training iteration; actual selected gene count",
+  "enrichment": {
+    "correction": "g:Profiler FDR",
+    "database_version": "e114_eg62_p19_9dc92ac8",
+    "neural_terms": 14,
+    "significant_terms": 16,
+    "threshold": 0.05
+  },
+  "enrichment_scope": "Entire selected panel against this task/fold candidate background",
+  "evaluation": {
+    "external": {
+      "mse": 0.8259415306978394,
+      "pearsonr": 0.6598479729426688,
+      "r2": 0.42945422662635013
+    },
+    "validation": {
+      "mse": 0.37131773368782733,
+      "pearsonr": 0.8851510081411841,
+      "r2": 0.7831290505043315
+    }
+  },
+  "fold": 3,
+  "metric": "r2",
+  "scenario": "neural",
+  "selected_genes": 201,
+  "selected_step": 250,
+  "spatial": {
+    "eta2_class": 0.1999822485212312,
+    "eta2_cluster": 0.3321138464390409,
+    "eta2_subclass": 0.3100755421740629,
+    "eta2_supertype": 0.33187975461002067,
+    "fold": 3,
+    "k": 201,
+    "method": "AIFS",
+    "moran": 0.20168306464470512
+  },
+  "task": "scRNA-to-MERFISH"
+}

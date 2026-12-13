@@ -1,0 +1,10 @@
+include README.md THIRD_PARTY_NOTICES.txt
+include requirements.txt requirements-dev.txt
+recursive-include configs *.json
+recursive-include licenses *.LICENSE
+recursive-include tests *.py
+recursive-include examples *.json *.txt *.csv *.png *.pdf
+include DATA_README.txt BIOLOGY_README.txt
+include BINARY_RUNTIME.txt
+recursive-include src/kaiwu *.so *.json
+global-exclude *.pyc

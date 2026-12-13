@@ -1,0 +1,117 @@
+{
+  "result": [],
+  "meta": {
+    "query_metadata": {
+      "queries": {
+        "AIFS": [
+          "C11orf96",
+          "CLPS",
+          "DLK1",
+          "IGFBP2",
+          "KRT7",
+          "MUC13",
+          "PPY",
+          "RBP4",
+          "SERPINA1",
+          "SOX4"
+        ]
+      },
+      "organism": "hsapiens",
+      "all_results": false,
+      "ordered": false,
+      "no_iea": false,
+      "sources": [
+        "GO:MF",
+        "GO:CC",
+        "GO:BP",
+        "REAC"
+      ],
+      "combined": false,
+      "aresolve": {},
+      "numeric_ns": "ENTREZGENE_ACC",
+      "domain_scope": "custom",
+      "measure_underrepresentation": false,
+      "significance_threshold_method": "fdr",
+      "user_threshold": 0.05,
+      "no_evidences": false,
+      "highlight": null
+    },
+    "result_metadata": {
+      "GO:MF": {
+        "domain_size": 20208,
+        "number_of_terms": 10123,
+        "threshold": null
+      },
+      "GO:CC": {
+        "domain_size": 22155,
+        "number_of_terms": 4069,
+        "threshold": null
+      },
+      "GO:BP": {
+        "domain_size": 20972,
+        "number_of_terms": 24546,
+        "threshold": null
+      },
+      "REAC": {
+        "domain_size": 11056,
+        "number_of_terms": 2849,
+        "threshold": null
+      }
+    },
+    "genes_metadata": {
+      "failed": [],
+      "ambiguous": {},
+      "duplicates": [],
+      "query": {
+        "AIFS": {
+          "mapping": {
+            "C11orf96": [
+              "ENSG00000187479"
+            ],
+            "CLPS": [
+              "ENSG00000137392"
+            ],
+            "DLK1": [
+              "ENSG00000185559"
+            ],
+            "IGFBP2": [
+              "ENSG00000115457"
+            ],
+            "KRT7": [
+              "ENSG00000135480"
+            ],
+            "MUC13": [
+              "ENSG00000173702"
+            ],
+            "PPY": [
+              "ENSG00000108849"
+            ],
+            "RBP4": [
+              "ENSG00000138207"
+            ],
+            "SERPINA1": [
+              "ENSG00000197249"
+            ],
+            "SOX4": [
+              "ENSG00000124766"
+            ]
+          },
+          "ensgs": [
+            "ENSG00000187479",
+            "ENSG00000137392",
+            "ENSG00000185559",
+            "ENSG00000115457",
+            "ENSG00000135480",
+            "ENSG00000173702",
+            "ENSG00000108849",
+            "ENSG00000138207",
+            "ENSG00000197249",
+            "ENSG00000124766"
+          ]
+        }
+      }
+    },
+    "timestamp": "2026-12-12T19:19:43.490178+00:00",
+    "version": "e114_eg62_p19_9dc92ac8"
+  }
+}

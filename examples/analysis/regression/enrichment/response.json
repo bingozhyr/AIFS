@@ -1,0 +1,117 @@
+{
+  "result": [],
+  "meta": {
+    "query_metadata": {
+      "queries": {
+        "AIFS": [
+          "C1QTNF4",
+          "CTSW",
+          "FCN1",
+          "IGHD",
+          "IGHM",
+          "IL32",
+          "NKG7",
+          "RPS8",
+          "S100A8",
+          "TYROBP"
+        ]
+      },
+      "organism": "hsapiens",
+      "all_results": false,
+      "ordered": false,
+      "no_iea": false,
+      "sources": [
+        "GO:MF",
+        "GO:CC",
+        "GO:BP",
+        "REAC"
+      ],
+      "combined": false,
+      "aresolve": {},
+      "numeric_ns": "ENTREZGENE_ACC",
+      "domain_scope": "custom",
+      "measure_underrepresentation": false,
+      "significance_threshold_method": "fdr",
+      "user_threshold": 0.05,
+      "no_evidences": false,
+      "highlight": null
+    },
+    "result_metadata": {
+      "GO:MF": {
+        "domain_size": 20208,
+        "number_of_terms": 10123,
+        "threshold": null
+      },
+      "GO:CC": {
+        "domain_size": 22155,
+        "number_of_terms": 4069,
+        "threshold": null
+      },
+      "GO:BP": {
+        "domain_size": 20972,
+        "number_of_terms": 24546,
+        "threshold": null
+      },
+      "REAC": {
+        "domain_size": 11056,
+        "number_of_terms": 2849,
+        "threshold": null
+      }
+    },
+    "genes_metadata": {
+      "failed": [],
+      "ambiguous": {},
+      "duplicates": [],
+      "query": {
+        "AIFS": {
+          "mapping": {
+            "C1QTNF4": [
+              "ENSG00000172247"
+            ],
+            "CTSW": [
+              "ENSG00000172543"
+            ],
+            "FCN1": [
+              "ENSG00000085265"
+            ],
+            "IGHD": [
+              "ENSG00000211898"
+            ],
+            "IGHM": [
+              "ENSG00000211899"
+            ],
+            "IL32": [
+              "ENSG00000008517"
+            ],
+            "NKG7": [
+              "ENSG00000105374"
+            ],
+            "RPS8": [
+              "ENSG00000142937"
+            ],
+            "S100A8": [
+              "ENSG00000143546"
+            ],
+            "TYROBP": [
+              "ENSG00000011600"
+            ]
+          },
+          "ensgs": [
+            "ENSG00000172247",
+            "ENSG00000172543",
+            "ENSG00000085265",
+            "ENSG00000211898",
+            "ENSG00000211899",
+            "ENSG00000008517",
+            "ENSG00000105374",
+            "ENSG00000142937",
+            "ENSG00000143546",
+            "ENSG00000011600"
+          ]
+        }
+      }
+    },
+    "timestamp": "2026-12-12T19:19:40.422004+00:00",
+    "version": "e114_eg62_p19_9dc92ac8"
+  }
+}

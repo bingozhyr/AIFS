@@ -1,0 +1,58 @@
+Bundled Kaiwu runtime
+=====================
+
+Origin
+------
+Kaiwu 1.1.0a0, QBoson Inc. This package includes the original native modules.
+The AIFS authors confirmed permission for public redistribution of these
+components with AIFS on 2026-12-13. Applicable QBoson terms continue to apply.
+
+The runtime contains 19 original .so modules and six small import files.
+Local full-precision and 14-bit FastSA load 13 native modules: the annealer,
+its native computational kernel, and their solver-base and common utilities.
+Six additional modules support the optional physical CIM client, authorization
+and checkpoint handling. These are loaded only for CIM. AIFS provides the
+coefficient-precision adapter.
+
+Local SA dependencies (13):
+  classical: _simulated_annealing, _simulated_annealing_c
+  common: _json_serializable_mixin, _logger, _solution_pool, _util
+  core: _base_solver, _constraint, _error, _expression, _get_val, _ising,
+        _model_converter
+CIM-only dependencies (6):
+  cim: _cim_optimizer
+  common: _checkpoint
+  license: _license_utils, _post_sdk_data, _track_data, license_settings
+
+The core dependencies are imported by the original compiled solver classes.
+They are retained without extracting or rewriting internal implementations.
+Native files are unchanged; src/kaiwu/BINARY_MANIFEST.json records their SHA256
+hashes. Import files provide lazy loading, platform checks and the subset of
+exports required by AIFS. No algorithm source, user
+credentials, activation state or cloud task records are included.
+
+Installation
+------------
+Platform: Linux x86-64 with glibc and CPython 3.11. The prebuilt extensions use
+the cp311 ABI; Python 3.12+, Windows and macOS need a separately compatible
+build. Binary wheels are tagged cp311-cp311-linux_x86_64, not as pure Python.
+Use a fresh environment, then follow README.md. Installing AIFS installs this
+runtime at the same time; no separate Kaiwu SDK installation is required.
+Ordinary Python dependencies, including PyJWT with cryptography, are declared
+in pyproject.toml and requirements.txt without runtime version pins.
+
+Local and cloud execution
+-------------------------
+Full-precision and 14-bit SA both call the same CPU FastSA implementation.
+The existing AIFS precision-adaptation code remains unchanged. Local FastSA
+does not require account credentials, activation or network access. Physical
+CIM uses the included service client and still requires user authorization,
+project access and explicit --allow-cloud. No CIM tasks are submitted by tests.
+
+Verification
+------------
+tests/test_bundled_runtime.py checks the native-file hashes and runs both SA
+paths in subprocesses with an empty HOME, no Kaiwu credential variables and
+network operations blocked. It also checks small regression, classification
+and neural QUBO updates. The example training records in examples/ retain their
+original environment metadata.
